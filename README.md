@@ -238,7 +238,7 @@ pnpm start
 
 | Service | URL | Description |
 |---------|-----|-------------|
-| **Frontend** | http://localhost:5175 | React application UI |
+| **Frontend** | http://localhost:3001 | React application UI |
 | **Backend API** | http://localhost:3000 | Express REST API |
 | **📚 Swagger UI** | http://localhost:3000/api-docs | Interactive API documentation ⭐ |
 | **Health Check** | http://localhost:3000/health | Server health status |
@@ -611,8 +611,7 @@ curl -X POST http://localhost:3000/api/v1/tenant/projects \
 
 ### Using Postman
 
-Create a Postman Collection with these environment variables:
-
+**Environment Variables:**
 ```
 {{baseUrl}} = http://localhost:3000/api/v1
 {{accessToken}} = (auto-filled from login response)

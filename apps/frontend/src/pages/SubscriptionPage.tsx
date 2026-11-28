@@ -72,7 +72,7 @@ export function SubscriptionPage() {
                   ${subscription.plan.price}
                 </span>
                 <span className="text-muted-foreground">
-                  / {subscription.plan.billingCycle === 'MONTHLY' ? 'month' : 'year'}
+                  / {subscription.plan.billingInterval === 'MONTHLY' ? 'month' : 'year'}
                 </span>
               </div>
 
@@ -90,7 +90,7 @@ export function SubscriptionPage() {
                 <div>
                   <p className="text-sm text-muted-foreground">Billing Cycle</p>
                   <p className="font-medium capitalize">
-                    {subscription.plan.billingCycle.toLowerCase()}
+                    {subscription.plan.billingInterval.toLowerCase()}
                   </p>
                 </div>
               </div>

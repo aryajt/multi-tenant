@@ -14,8 +14,18 @@ import type {
 export * from './auth';
 
 // ==================== ADMIN - TENANTS ====================
-export const getTenants = async (page = 1, limit = 20): Promise<Tenant[]> => {
-  const { data } = await apiClient.get<ApiResponse<Tenant[]>>(
+export const getTenants = async (page = 1, limit = 20): Promise<{
+  tenants: Tenant[];
+  total: number;
+  page: number;
+  totalPages: number;
+}> => {
+  const { data } = await apiClient.get<ApiResponse<{
+    tenants: Tenant[];
+    total: number;
+    page: number;
+    totalPages: number;
+  }>>(
     `/api/v1/admin/tenants?page=${page}&limit=${limit}`
   );
   return data.data;
@@ -56,7 +66,7 @@ export const createPlan = async (input: {
   name: string;
   description?: string;
   price: number;
-  billingCycle: 'MONTHLY' | 'YEARLY';
+  billingInterval: 'MONTHLY' | 'YEARLY';
   isActive?: boolean;
 }): Promise<Plan> => {
   const { data } = await apiClient.post<ApiResponse<Plan>>('/api/v1/admin/plans', input);
@@ -69,7 +79,7 @@ export const updatePlan = async (
     name: string;
     description: string | null;
     price: number;
-    billingCycle: 'MONTHLY' | 'YEARLY';
+    billingInterval: 'MONTHLY' | 'YEARLY';
     isActive: boolean;
   }>
 ): Promise<Plan> => {
@@ -239,18 +249,18 @@ export const adminApi = {
   createTenant,
   updateTenant,
   updateTenantStatus,
-  
+
   // Plans
   getAllPlans: getPlans,
   getPlan,
   createPlan,
   updatePlan,
-  
+
   // Features
   getAllFeatures: getFeatures,
   createFeature,
   updateFeature,
-  
+
   // Subscriptions
   getTenantSubscription,
   updateTenantSubscription,

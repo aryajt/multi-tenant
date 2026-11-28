@@ -9,15 +9,16 @@ export function SuperAdminDashboard() {
   const { data: stats, isLoading } = useQuery({
     queryKey: ['admin', 'stats'],
     queryFn: async () => {
-      const [tenants, plans, features] = await Promise.all([
+      const [tenantsData, plans, features] = await Promise.all([
         adminApi.getAllTenants(),
         adminApi.getAllPlans(),
         adminApi.getAllFeatures(),
       ]);
-      
+
+      const tenants = tenantsData.tenants;
       const activeTenants = tenants.filter(t => t.status === 'ACTIVE').length;
       const totalUsers = tenants.reduce((sum, t) => sum + (t._count?.users || 0), 0);
-      
+
       return {
         totalTenants: tenants.length,
         activeTenants,

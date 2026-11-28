@@ -21,7 +21,7 @@ export function PlansPage() {
     name: '',
     description: '',
     price: 0,
-    billingCycle: 'MONTHLY' as 'MONTHLY' | 'YEARLY',
+    billingInterval: 'MONTHLY' as 'MONTHLY' | 'YEARLY',
     isActive: true,
   });
 
@@ -80,7 +80,7 @@ export function PlansPage() {
       name: '',
       description: '',
       price: 0,
-      billingCycle: 'MONTHLY',
+      billingInterval: 'MONTHLY',
       isActive: true,
     });
   };
@@ -95,7 +95,7 @@ export function PlansPage() {
       name: plan.name,
       description: plan.description || '',
       price: plan.price,
-      billingCycle: plan.billingCycle,
+      billingInterval: plan.billingInterval,
       isActive: plan.isActive,
     });
     setIsEditOpen(true);
@@ -162,7 +162,7 @@ export function PlansPage() {
                       ${plan.price}
                     </span>
                     <span className="text-muted-foreground">
-                      /{plan.billingCycle === 'MONTHLY' ? 'mo' : 'yr'}
+                      /{plan.billingInterval === 'MONTHLY' ? 'mo' : 'yr'}
                     </span>
                   </div>
                 </div>
@@ -173,7 +173,7 @@ export function PlansPage() {
                       {plan.isActive ? 'Active' : 'Inactive'}
                     </Badge>
                     <Badge variant="outline">
-                      {plan.billingCycle}
+                      {plan.billingInterval}
                     </Badge>
                   </div>
                 </div>
@@ -257,12 +257,12 @@ export function PlansPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="billingCycle">Billing Cycle</Label>
+                <Label htmlFor="billingInterval">Billing Interval</Label>
                 <select
-                  id="billingCycle"
+                  id="billingInterval"
                   className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                  value={formData.billingCycle}
-                  onChange={(e) => setFormData({ ...formData, billingCycle: e.target.value as 'MONTHLY' | 'YEARLY' })}
+                  value={formData.billingInterval}
+                  onChange={(e) => setFormData({ ...formData, billingInterval: e.target.value as 'MONTHLY' | 'YEARLY' })}
                 >
                   <option value="MONTHLY">Monthly</option>
                   <option value="YEARLY">Yearly</option>
@@ -327,12 +327,12 @@ export function PlansPage() {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="edit-billingCycle">Billing Cycle</Label>
+                <Label htmlFor="edit-billingInterval">Billing Interval</Label>
                 <select
-                  id="edit-billingCycle"
+                  id="edit-billingInterval"
                   className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                  value={formData.billingCycle}
-                  onChange={(e) => setFormData({ ...formData, billingCycle: e.target.value as 'MONTHLY' | 'YEARLY' })}
+                  value={formData.billingInterval}
+                  onChange={(e) => setFormData({ ...formData, billingInterval: e.target.value as 'MONTHLY' | 'YEARLY' })}
                 >
                   <option value="MONTHLY">Monthly</option>
                   <option value="YEARLY">Yearly</option>

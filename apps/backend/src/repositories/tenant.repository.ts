@@ -19,6 +19,19 @@ export class TenantRepository {
       skip,
       take,
       orderBy: { createdAt: 'desc' },
+      include: {
+        subscription: {
+          include: {
+            plan: true,
+          },
+        },
+        _count: {
+          select: {
+            memberships: true,
+            projects: true,
+          },
+        },
+      },
     });
   }
 

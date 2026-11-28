@@ -27,10 +27,12 @@ export function TenantsPage() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
 
-  const { data: tenants, isLoading } = useQuery({
+  const { data: tenantsData, isLoading } = useQuery({
     queryKey: ['admin', 'tenants'],
     queryFn: () => adminApi.getAllTenants(),
   });
+
+  const tenants = tenantsData?.tenants || [];
 
   const createMutation = useMutation({
     mutationFn: (data: typeof formData) => adminApi.createTenant(data),

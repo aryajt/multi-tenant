@@ -2,7 +2,7 @@
  * Subscription and plan-related types
  */
 
-export type BillingCycle = 'MONTHLY' | 'YEARLY';
+export type BillingInterval = 'MONTHLY' | 'YEARLY';
 export type SubscriptionStatus = 'ACTIVE' | 'TRIALING' | 'EXPIRED' | 'CANCELLED';
 
 export interface Plan {
@@ -10,7 +10,7 @@ export interface Plan {
   name: string;
   description?: string;
   price: number;
-  billingCycle: BillingCycle;
+  billingInterval: BillingInterval;
   isActive: boolean;
   createdAt: string;
   updatedAt: string;
