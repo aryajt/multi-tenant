@@ -1,0 +1,37 @@
+{
+  "name": "multi-tenant-saas-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-Tenant SaaS Platform - Full Stack Monorepo",
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "dev:backend": "pnpm --filter backend dev",
+    "dev:frontend": "pnpm --filter frontend dev",
+    "build": "pnpm -r build",
+    "build:backend": "pnpm --filter backend build",
+    "build:frontend": "pnpm --filter frontend build",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "clean": "pnpm -r clean && rm -rf node_modules",
+    "install:all": "pnpm install",
+    "db:migrate": "pnpm --filter backend prisma:migrate",
+    "db:seed": "pnpm --filter backend seed",
+    "db:studio": "pnpm --filter backend prisma:studio"
+  },
+  "keywords": [
+    "multi-tenant",
+    "saas",
+    "monorepo",
+    "pnpm",
+    "workspaces"
+  ],
+  "author": "",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0"
+  }
+}
