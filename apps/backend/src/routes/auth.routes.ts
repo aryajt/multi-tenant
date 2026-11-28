@@ -9,10 +9,10 @@ import { config } from '../config/env';
 const router = Router();
 const authController = new AuthController();
 
-// Rate limiter for auth endpoints
+// Rate limiter for auth endpoints - more permissive limits
 const authLimiter = rateLimit({
-  windowMs: config.rateLimit.windowMs,
-  max: config.rateLimit.maxRequests,
+  windowMs: config.rateLimit.windowMs, // 15 minutes
+  max: 100, // Increased from 5 to 100 attempts per window
   message: 'Too many authentication attempts, please try again later',
   standardHeaders: true,
   legacyHeaders: false,
@@ -42,7 +42,7 @@ const authLimiter = rateLimit({
  *       200:
  *         description: Login successful
  */
-router.post('/login', validate(loginSchema), authController.login);
+router.post('/login', authLimiter, validate(loginSchema), authController.login);
 
 /**
  * @swagger
@@ -65,7 +65,7 @@ router.post('/login', validate(loginSchema), authController.login);
  *       200:
  *         description: Token refreshed successfully
  */
-router.post('/refresh', validate(refreshTokenSchema), authController.refresh);
+router.post('/refresh', authLimiter, validate(refreshTokenSchema), authController.refresh);
 
 /**
  * @swagger
