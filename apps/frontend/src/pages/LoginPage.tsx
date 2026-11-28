@@ -20,11 +20,14 @@ export function LoginPage() {
     setIsLoading(true);
 
     try {
+      console.log('🔐 Attempting login...');
       const result = await login(email, password);
-      
+      console.log('✅ Login successful!');
+
       toast({
         title: 'Login successful',
         description: `Welcome back, ${result.user.email}!`,
+        duration: 5000, // Show for 5 seconds
       });
 
       // Navigate based on role
@@ -34,10 +37,12 @@ export function LoginPage() {
         navigate('/dashboard');
       }
     } catch (error: any) {
+      console.error('❌ Login failed:', error);
       toast({
         title: 'Login failed',
-        description: error.message || 'Invalid credentials',
+        description: error.message || error.response?.data?.message || 'Invalid credentials',
         variant: 'destructive',
+        duration: 5000, // Show for 5 seconds
       });
     } finally {
       setIsLoading(false);
@@ -83,7 +88,7 @@ export function LoginPage() {
               {isLoading ? 'Signing in...' : 'Sign in'}
             </Button>
           </form>
-          
+
           <div className="mt-6 p-4 bg-slate-100 dark:bg-slate-800 rounded-md">
             <p className="text-xs font-semibold mb-2 text-slate-700 dark:text-slate-300">Test Accounts:</p>
             <div className="text-xs space-y-1 font-mono text-slate-600 dark:text-slate-400">

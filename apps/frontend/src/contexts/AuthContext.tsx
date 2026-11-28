@@ -44,14 +44,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
-    const { accessToken, refreshToken, user: userData } = await api.login(email, password);
-    
-    localStorage.setItem('accessToken', accessToken);
-    localStorage.setItem('refreshToken', refreshToken);
-    setUser(userData);
-    setIsAuthenticated(true);
-    
-    return { user: userData };
+    try {
+      const { accessToken, refreshToken, user: userData } = await api.login(email, password);
+
+      localStorage.setItem('accessToken', accessToken);
+      localStorage.setItem('refreshToken', refreshToken);
+      setUser(userData);
+      setIsAuthenticated(true);
+
+      return { user: userData };
+    } catch (error: any) {
+      console.error('Login error:', error);
+      // Re-throw for the component to handle
+      throw error;
+    }
   };
 
   const logout = async () => {
