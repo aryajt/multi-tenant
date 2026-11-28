@@ -42,7 +42,7 @@ const authLimiter = rateLimit({
  *       200:
  *         description: Login successful
  */
-router.post('/login', authLimiter, validate(loginSchema), authController.login);
+router.post('/login', validate(loginSchema), authController.login);
 
 /**
  * @swagger
@@ -65,7 +65,7 @@ router.post('/login', authLimiter, validate(loginSchema), authController.login);
  *       200:
  *         description: Token refreshed successfully
  */
-router.post('/refresh', authLimiter, validate(refreshTokenSchema), authController.refresh);
+router.post('/refresh', validate(refreshTokenSchema), authController.refresh);
 
 /**
  * @swagger
