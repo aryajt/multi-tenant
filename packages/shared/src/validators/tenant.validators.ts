@@ -10,7 +10,7 @@ export const createTenantSchema = z.object({
     .string()
     .min(2, 'Slug must be at least 2 characters')
     .regex(/^[a-z0-9-]+$/, 'Slug can only contain lowercase letters, numbers, and hyphens'),
-  email: z.string().email('Invalid email address'),
+  email: z.string().email('Invalid email address').optional(),
   status: z.enum(['ACTIVE', 'SUSPENDED', 'TRIAL']).optional(),
 });
 

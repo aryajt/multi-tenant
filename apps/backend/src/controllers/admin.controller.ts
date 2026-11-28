@@ -18,10 +18,10 @@ export class AdminController {
   // Tenant Management
   createTenant = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
-      const { name, slug } = req.body;
-      const tenant = await this.tenantService.createTenant(name, slug);
+      const { name, slug, email } = req.body;
+      const tenant = await this.tenantService.createTenant(name, slug, email);
 
-      sendSuccess(res, 201, 'Tenant created successfully', tenant);
+      sendSuccess(res, 201, 'Tenant created successfully with admin user. Default password: Admin@123', tenant);
     } catch (error) {
       next(error);
     }

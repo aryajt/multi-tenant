@@ -2,6 +2,7 @@ import { Tenant, TenantStatus } from '@prisma/client';
 import { prisma } from '../config/database';
 import { AppError } from '../errors/AppError';
 import { TenantRepository } from '../repositories/tenant.repository';
+import { hashPassword } from '../utils/hash';
 
 export class TenantService {
   private tenantRepository: TenantRepository;
@@ -10,18 +11,66 @@ export class TenantService {
     this.tenantRepository = new TenantRepository();
   }
 
-  async createTenant(name: string, slug: string): Promise<Tenant> {
+  async createTenant(name: string, slug: string, email?: string): Promise<Tenant> {
     // Check if slug already exists
     const existing = await this.tenantRepository.findBySlug(slug);
     if (existing) {
       throw AppError.conflict('Tenant slug already exists', 'SLUG_EXISTS');
     }
 
-    return this.tenantRepository.create({
-      name,
-      slug,
-      status: 'ACTIVE',
+    // Create tenant with transaction (tenant + admin user + membership + subscription)
+    const tenant = await prisma.$transaction(async (tx) => {
+      // 1. Create tenant
+      const newTenant = await tx.tenant.create({
+        data: {
+          name,
+          slug,
+          email,
+          status: 'ACTIVE',
+        },
+      });
+
+      // 2. Create admin user for this tenant
+      const defaultPassword = 'Admin@123'; // Default password
+      const adminUser = await tx.user.create({
+        data: {
+          name: `${name} Admin`,
+          email: email || `admin@${slug}.local`,
+          passwordHash: await hashPassword(defaultPassword),
+          role: 'TENANT_ADMIN',
+          isActive: true,
+        },
+      });
+
+      // 3. Create membership (link user to tenant)
+      await tx.tenantMembership.create({
+        data: {
+          userId: adminUser.id,
+          tenantId: newTenant.id,
+          role: 'TENANT_ADMIN',
+          status: 'ACTIVE',
+        },
+      });
+
+      // 4. Create FREE subscription for new tenant
+      const freePlan = await tx.subscriptionPlan.findFirst({
+        where: { name: 'FREE' },
+      });
+
+      if (freePlan) {
+        await tx.subscription.create({
+          data: {
+            tenantId: newTenant.id,
+            planId: freePlan.id,
+            status: 'ACTIVE',
+          },
+        });
+      }
+
+      return newTenant;
     });
+
+    return tenant;
   }
 
   async getTenantById(id: string): Promise<Tenant> {
@@ -47,7 +96,7 @@ export class TenantService {
     };
   }
 
-  async updateTenant(id: string, data: { name?: string; slug?: string }): Promise<Tenant> {
+  async updateTenant(id: string, data: { name?: string; slug?: string; email?: string }): Promise<Tenant> {
     const tenant = await this.getTenantById(id);
 
     if (data.slug && data.slug !== tenant.slug) {

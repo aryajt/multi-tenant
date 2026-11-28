@@ -22,7 +22,7 @@ export interface Tenant {
   id: string;
   name: string;
   slug: string;
-  email: string;
+  email?: string;
   status: TenantStatus;
   createdAt: string;
   updatedAt: string;

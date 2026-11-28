@@ -36,13 +36,17 @@ export function TenantsPage() {
 
   const createMutation = useMutation({
     mutationFn: (data: typeof formData) => adminApi.createTenant(data),
-    onSuccess: () => {
+    onSuccess: (tenant) => {
       queryClient.invalidateQueries({ queryKey: ['admin', 'tenants'] });
       setIsCreateOpen(false);
       resetForm();
+
+      const adminEmail = formData.email || `admin@${formData.slug}.local`;
+
       toast({
-        title: 'Tenant created',
-        description: 'New tenant has been created successfully.',
+        title: 'Tenant created successfully!',
+        description: `Admin login: ${adminEmail} / Password: Admin@123`,
+        duration: 10000, // Show for 10 seconds
       });
     },
     onError: (error: any) => {
@@ -94,7 +98,7 @@ export function TenantsPage() {
     setFormData({
       name: tenant.name,
       slug: tenant.slug,
-      email: tenant.email,
+      email: tenant.email || '',
       status: tenant.status,
     });
     setIsEditOpen(true);

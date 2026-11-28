@@ -36,12 +36,12 @@ export const getTenant = async (id: string): Promise<Tenant> => {
   return data.data;
 };
 
-export const createTenant = async (input: { name: string; slug: string }): Promise<Tenant> => {
+export const createTenant = async (input: { name: string; slug: string; email?: string }): Promise<Tenant> => {
   const { data } = await apiClient.post<ApiResponse<Tenant>>('/api/v1/admin/tenants', input);
   return data.data;
 };
 
-export const updateTenant = async (id: string, input: Partial<{ name: string; slug: string }>): Promise<Tenant> => {
+export const updateTenant = async (id: string, input: Partial<{ name: string; slug: string; email: string }>): Promise<Tenant> => {
   const { data } = await apiClient.patch<ApiResponse<Tenant>>(`/api/v1/admin/tenants/${id}`, input);
   return data.data;
 };
