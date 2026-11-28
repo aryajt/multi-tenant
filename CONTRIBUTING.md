@@ -127,7 +127,7 @@ cd apps/frontend
 # Run the app
 pnpm dev
 
-# Open browser: http://localhost:5173
+# Open browser: http://localhost:3001
 # Test login with: admin@acme.test / 123
 ```
 

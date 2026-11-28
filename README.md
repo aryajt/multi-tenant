@@ -170,7 +170,7 @@ PORT=3000
 NODE_ENV=development
 
 # CORS (comma-separated)
-CORS_ORIGIN="http://localhost:5175"
+CORS_ORIGIN="http://localhost:3001"
 ```
 
 #### 4. Run Database Migrations
@@ -209,7 +209,7 @@ pnpm dev
 # Backend only (port 3000)
 pnpm dev:backend
 
-# Frontend only (port 5175)
+# Frontend only (port 3001)
 pnpm dev:frontend
 ```
 
@@ -487,7 +487,7 @@ For detailed examples, cURL commands, and Postman collection:
 ```bash
 pnpm dev              # Run both frontend & backend
 pnpm dev:backend      # Run backend only (port 3000)
-pnpm dev:frontend     # Run frontend only (port 5175)
+pnpm dev:frontend     # Run frontend only (port 3001)
 ```
 
 ### Building

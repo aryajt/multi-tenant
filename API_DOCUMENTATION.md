@@ -746,7 +746,7 @@ RateLimit-Reset: 900
 
 - **Swagger UI:** http://localhost:3000/api-docs
 - **Health Check:** http://localhost:3000/health
-- **Frontend:** http://localhost:5175
+- **Frontend:** http://localhost:3001
 
 ---
 
